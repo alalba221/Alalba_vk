@@ -19,6 +19,7 @@ namespace vk
         return availableFormat;
       }
     }
+    return availableFormats[0];
   }
   VkPresentModeKHR SwapChain::ChooseSwapPresentMode(const std::vector<VkPresentModeKHR>& availablePresentModes) const
   {
@@ -73,10 +74,8 @@ namespace vk
 
   const ImageView& SwapChain::GetImageView(const uint32_t index) const
   {
-    if (index < m_imageViews.size())
-      return *(m_imageViews[index]);
-    else
-      ALALBA_ASSERT("Not valid index");
+    ALALBA_ASSERT(index < m_imageViews.size(), "Not valid index");
+    return *(m_imageViews[index]);
   }
 
   SwapChain::Builder& SwapChain::Builder::SetPresentMode(const VkPresentModeKHR& presentMode)

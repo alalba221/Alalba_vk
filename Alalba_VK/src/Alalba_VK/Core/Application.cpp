@@ -5,11 +5,6 @@
 
 #include "Events/ApplicationEvent.h"
 
-#define GLFW_EXPOSE_NATIVE_WIN32
-#include <GLFW/glfw3native.h>
-#include <Windows.h>
-//
-
 namespace Alalba
 {
 	#define BIND_ENVENT_FN(x) std::bind(&x, this, std::placeholders::_1)

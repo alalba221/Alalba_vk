@@ -22,6 +22,7 @@
 #include <unordered_set>
 #include <set>
 #include <cstring>
+#include <cfloat>
 #include <optional>
 #include <cstdint> // Necessary for uint32_t
 #include <limits> // Necessary for std::numeric_limits

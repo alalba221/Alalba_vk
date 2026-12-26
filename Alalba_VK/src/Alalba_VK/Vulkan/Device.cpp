@@ -156,7 +156,8 @@ namespace vk
 			}
 		}
 
-		ALALBA_ASSERT("failed to find supported format!")
+		ALALBA_ASSERT(false, "failed to find supported format!");
+		return VK_FORMAT_UNDEFINED;
 	}
 
 	// Returns if a given format support LINEAR filtering

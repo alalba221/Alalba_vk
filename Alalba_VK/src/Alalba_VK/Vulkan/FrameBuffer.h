@@ -39,7 +39,7 @@ namespace vk
 		void Clean();
 		const std::vector<const ImageView* >& GetAttachments()const { return m_pAttachments; }
 
-		const VkExtent2D& GetDim()const { return VkExtent2D{ m_width, m_height }; }
+		VkExtent2D GetDim()const { return VkExtent2D{ m_width, m_height }; }
 
 	private:
 		VULKAN_HANDLE(VkFramebuffer, m_framebuffer);

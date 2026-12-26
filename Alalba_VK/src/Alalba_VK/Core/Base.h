@@ -1,7 +1,7 @@
 #pragma once
 #include<memory>
 #ifdef ALALBA_DEBUG
-	#define ALALBA_DEBUGBREAK() __debugbreak()
+	#define ALALBA_DEBUGBREAK() __builtin_debugtrap()
 	#define ALALBA_ENABLE_ASSERTS
 #else
 	#define HZ_DEBUGBREAK()
@@ -22,4 +22,3 @@ using Ref = std::shared_ptr<T>;
 #define ALALBA_BIND_EVENT_FN(x) std::bind(&x, this, std::placeholders::_1)
 
 #define ARRAY_SIZE(r) (sizeof(r)/sizeof(r[0]))
-#define __FILE_NAME__ (strrchr(__FILE__,'/')+1)

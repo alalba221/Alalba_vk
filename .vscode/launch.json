@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Sandbox Debug (Windows)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/bin/Sandbox.exe",
+      "cwd": "${workspaceFolder}/Sandbox",
+      "preLaunchTask": "Build (Debug)",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Sandbox Debug (Linux)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/bin/Sandbox",
+      "cwd": "${workspaceFolder}/Sandbox",
+      "preLaunchTask": "Build (Debug)",
+      "MIMode": "gdb"
+    },
+    {
+      "name": "Sandbox Release (Windows)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/release/bin/Sandbox.exe",
+      "cwd": "${workspaceFolder}/Sandbox",
+      "preLaunchTask": "Build (Release)",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Sandbox Release (Linux)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/release/bin/Sandbox",
+      "cwd": "${workspaceFolder}/Sandbox",
+      "preLaunchTask": "Build (Release)",
+      "MIMode": "gdb"
+    }
+  ]
+}

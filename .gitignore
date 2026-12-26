@@ -16,3 +16,6 @@ Alalba_VK/vendor/mono/bin
 Alalba_VK/vendor/assimp/bin
 bin-int/
 obj/
+
+# CMake
+/build/
