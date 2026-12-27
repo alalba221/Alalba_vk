@@ -11,26 +11,15 @@ find_package(Vulkan 1.3 REQUIRED)
 
 set(VENDOR ${CMAKE_SOURCE_DIR}/Alalba_VK/vendor)
 
-# GLFW: the vendored copy ships without its own CMakeLists.txt
-set(GLFW_SRC ${VENDOR}/GLFW/src)
-add_library(GLFW STATIC
-  ${GLFW_SRC}/context.c ${GLFW_SRC}/init.c ${GLFW_SRC}/input.c ${GLFW_SRC}/monitor.c
-  ${GLFW_SRC}/vulkan.c ${GLFW_SRC}/window.c ${GLFW_SRC}/egl_context.c ${GLFW_SRC}/osmesa_context.c)
-target_include_directories(GLFW SYSTEM PUBLIC ${VENDOR}/GLFW/include)
-if(WIN32)
-  target_sources(GLFW PRIVATE
-    ${GLFW_SRC}/win32_init.c ${GLFW_SRC}/win32_joystick.c ${GLFW_SRC}/win32_monitor.c
-    ${GLFW_SRC}/win32_time.c ${GLFW_SRC}/win32_thread.c ${GLFW_SRC}/win32_window.c ${GLFW_SRC}/wgl_context.c)
-  target_compile_definitions(GLFW PRIVATE _GLFW_WIN32 _CRT_SECURE_NO_WARNINGS)
-else()
-  find_package(X11 REQUIRED COMPONENTS Xrandr Xinerama Xcursor Xi Xkb)
-  find_package(Threads REQUIRED)
-  target_sources(GLFW PRIVATE
-    ${GLFW_SRC}/x11_init.c ${GLFW_SRC}/x11_monitor.c ${GLFW_SRC}/x11_window.c ${GLFW_SRC}/xkb_unicode.c
-    ${GLFW_SRC}/posix_time.c ${GLFW_SRC}/posix_thread.c ${GLFW_SRC}/glx_context.c ${GLFW_SRC}/linux_joystick.c)
-  target_compile_definitions(GLFW PRIVATE _GLFW_X11 _DEFAULT_SOURCE)
-  target_link_libraries(GLFW PUBLIC X11::X11 Threads::Threads ${CMAKE_DL_LIBS} m)
+if(NOT EXISTS ${VENDOR}/GLFW/CMakeLists.txt)
+  message(FATAL_ERROR "Third-party libraries are missing. Run: git submodule update --init")
 endif()
+
+set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
+add_subdirectory(${VENDOR}/GLFW EXCLUDE_FROM_ALL)
 
 set(IMGUI ${VENDOR}/imgui-docking)
 add_library(ImGui STATIC
@@ -38,23 +27,23 @@ add_library(ImGui STATIC
 target_include_directories(ImGui SYSTEM PUBLIC ${IMGUI})
 
 file(GLOB_RECURSE ALALBA_SOURCES CONFIGURE_DEPENDS Alalba_VK/src/*.cpp Alalba_VK/src/*.h)
-add_library(Alalba_VK STATIC ${ALALBA_SOURCES} ${VENDOR}/VMA/include/vk_mem_alloc.cpp)
+add_library(Alalba_VK STATIC ${ALALBA_SOURCES})
 target_precompile_headers(Alalba_VK PRIVATE Alalba_VK/src/pch.h)
 target_include_directories(Alalba_VK PUBLIC Alalba_VK/src)
 target_include_directories(Alalba_VK SYSTEM PUBLIC
-  ${VENDOR} ${VENDOR}/spdlog/include ${VENDOR}/glm ${VENDOR}/tiny_obj_loader
-  ${VENDOR}/tinygltf ${VENDOR}/VMA/include ${VENDOR}/entt/include)
+  ${VENDOR}/spdlog/include ${VENDOR}/glm ${VENDOR}/tiny_obj_loader
+  ${VENDOR}/tinygltf ${VENDOR}/VMA/include ${VENDOR}/entt/single_include/entt)
 target_compile_definitions(Alalba_VK PUBLIC
   GLFW_INCLUDE_VULKAN GLFW_INCLUDE_NONE GLM_FORCE_DEPTH_ZERO_TO_ONE GLM_FORCE_RADIANS
   $<IF:$<CONFIG:Debug>,ALALBA_DEBUG,ALALBA_RELEASE>
   $<$<BOOL:${WIN32}>:ALALBA_PLATFORM_WINDOWS>
   $<$<BOOL:${WIN32}>:_CRT_SECURE_NO_WARNINGS>)
-target_link_libraries(Alalba_VK PUBLIC GLFW ImGui Vulkan::Vulkan)
+target_link_libraries(Alalba_VK PUBLIC glfw ImGui Vulkan::Vulkan)
 
 # Third-party code: silence warnings so ours stay visible
-target_compile_options(GLFW PRIVATE -w)
+target_compile_options(glfw PRIVATE -w)
 target_compile_options(ImGui PRIVATE -w)
-set_source_files_properties(${VENDOR}/VMA/include/vk_mem_alloc.cpp PROPERTIES COMPILE_OPTIONS -w)
+set_source_files_properties(Alalba_VK/src/Alalba_VK/Vendor/vk_mem_alloc.cpp PROPERTIES COMPILE_OPTIONS -w)
 
 # Run each app from its own folder: models and shaders are loaded relative to the working directory
 foreach(APP Sandbox RayTracer Particle)

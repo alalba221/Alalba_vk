@@ -1,0 +1,33 @@
+[submodule "Alalba_VK/vendor/GLFW"]
+	path = Alalba_VK/vendor/GLFW
+	url = https://github.com/glfw/glfw.git
+	shallow = true
+[submodule "Alalba_VK/vendor/VMA"]
+	path = Alalba_VK/vendor/VMA
+	url = https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git
+	shallow = true
+[submodule "Alalba_VK/vendor/entt"]
+	path = Alalba_VK/vendor/entt
+	url = https://github.com/skypjack/entt.git
+	shallow = true
+[submodule "Alalba_VK/vendor/glm"]
+	path = Alalba_VK/vendor/glm
+	url = https://github.com/g-truc/glm.git
+	shallow = true
+[submodule "Alalba_VK/vendor/imgui-docking"]
+	path = Alalba_VK/vendor/imgui-docking
+	url = https://github.com/ocornut/imgui.git
+	shallow = true
+	branch = docking
+[submodule "Alalba_VK/vendor/spdlog"]
+	path = Alalba_VK/vendor/spdlog
+	url = https://github.com/gabime/spdlog.git
+	shallow = true
+[submodule "Alalba_VK/vendor/tinygltf"]
+	path = Alalba_VK/vendor/tinygltf
+	url = https://github.com/syoyo/tinygltf.git
+	shallow = true
+[submodule "Alalba_VK/vendor/tiny_obj_loader"]
+	path = Alalba_VK/vendor/tiny_obj_loader
+	url = https://github.com/tinyobjloader/tinyobjloader.git
+	shallow = true

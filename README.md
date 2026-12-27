@@ -6,6 +6,12 @@ Built on Vulkan-based graphics platform, it is being developed for my personal h
 
 Requirements: Clang, CMake 3.24+, Ninja, the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home) 1.3+, and a discrete GPU with ray tracing support. The Ninja that comes with Visual Studio 2022 Community is found automatically. On Windows, Clang also needs the "Desktop development with C++" workload of Visual Studio or its Build Tools.
 
+The third-party libraries are git submodules. Clone with `--recursive`, or in an existing clone run:
+
+```sh
+git submodule update --init
+```
+
 On Debian/Ubuntu, GLFW also needs:
 
 ```sh
